@@ -30,7 +30,9 @@ DEFAULT_PROMPTS: dict[str, PromptSpec] = {
         name="resolve_customer_ticket",
         description="Customer care resolution workflow using order lookup and SLA playbook.",
         arguments=[{"name": "order_id", "required": True}],
-        template="Check status for order {order_id}, apply SLA playbook, and open ticket if delayed.",
+        template=(
+            "Check status for order {order_id}, apply SLA playbook, and open ticket if delayed."
+        ),
     ),
 }
 
@@ -55,7 +57,7 @@ class McpServer:
     ) -> dict[str, Any]:
         req_id = payload.get("id")
         if payload.get("jsonrpc") != "2.0" or req_id is None:
-            return self._err(req_id, -32600, "Invalid MCP JSON-RPC 2.0 request (non-null id needed)")
+            return self._err(req_id, -32600, "Invalid MCP JSON-RPC 2.0 request (non-null id)")
 
         method = payload.get("method")
         params = payload.get("params") or {}

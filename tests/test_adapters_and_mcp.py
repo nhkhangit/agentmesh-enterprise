@@ -146,7 +146,9 @@ class TestAdaptersAndMcp(unittest.TestCase):
     def test_openapi_adapter_circuit_breaker_trips_on_failures(self) -> None:
         calls = 0
 
-        def flaky_transport(method: str, path: str, payload: dict[str, object]) -> dict[str, object]:
+        def flaky_transport(
+            method: str, path: str, payload: dict[str, object]
+        ) -> dict[str, object]:
             nonlocal calls
             calls += 1
             raise TimeoutError("ERP upstream timeout")

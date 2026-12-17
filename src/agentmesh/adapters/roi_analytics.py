@@ -43,7 +43,7 @@ class AnalyticsRoiAdapter(EnterpriseAdapter):
         return [
             ToolSpec(
                 name="roi_record_impact",
-                description="Record measurable business value (USD saved/pipeline, hours, AI cost).",
+                description="Record business value (USD saved/pipeline, hours, AI cost).",
                 input_schema={
                     "type": "object",
                     "required": ["category", "value_usd", "llm_cost_usd"],
