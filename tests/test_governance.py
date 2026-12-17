@@ -76,10 +76,14 @@ class TestGovernance(unittest.TestCase):
 
     def test_finops_budget_and_audit_ledger(self) -> None:
         tracker = FinOpsBudgetTracker()
-        snap = tracker.check_and_record("acme", daily_budget_usd=1.0, estimated_cost_usd=0.6, tokens=500)
+        snap = tracker.check_and_record(
+            "acme", daily_budget_usd=1.0, estimated_cost_usd=0.6, tokens=500
+        )
         self.assertEqual(snap["spent_usd"], 0.6)
         with self.assertRaises(BudgetExceededError):
-            tracker.check_and_record("acme", daily_budget_usd=1.0, estimated_cost_usd=0.5, tokens=500)
+            tracker.check_and_record(
+                "acme", daily_budget_usd=1.0, estimated_cost_usd=0.5, tokens=500
+            )
 
         audit = AuditStore()
         ev = audit.record("acme", "agent-1", "sales", "tools/call", "crm_qualify_lead", "OK", 1)
