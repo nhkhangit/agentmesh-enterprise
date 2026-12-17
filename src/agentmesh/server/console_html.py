@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-CONSOLE_HTML = """<!DOCTYPE html>
+CONSOLE_HTML = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />

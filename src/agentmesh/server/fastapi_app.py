@@ -1,7 +1,5 @@
 """Production FastAPI + WebSocket ASGI adapter wrapping AgentMeshRuntime."""
 
-from __future__ import annotations
-
 import json
 import os
 from collections.abc import Iterator
@@ -92,7 +90,7 @@ def create_fastapi_app(runtime: AgentMeshRuntime | None = None) -> Any:
                         {"type": "barge_in_ack", **rt.voice.trigger_barge_in(session_id)}
                     )
                 elif action == "audio_frame":
-                    raw = str(msg.get("data", "")).encode("utf-8")
+                    raw = str(msg.get("data", "")).encode()
                     await websocket.send_json(
                         {"type": "vad_state", **rt.voice.ingest_audio_frame(session_id, raw)}
                     )

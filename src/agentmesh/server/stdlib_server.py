@@ -110,7 +110,7 @@ def create_stdlib_server(
                         frame = (
                             f"event: {ev['event']}\n"
                             f"data: {json.dumps(ev['data'], ensure_ascii=False)}\n\n"
-                        ).encode("utf-8")
+                        ).encode()
                         self.wfile.write(frame)
                     return
                 resp = runtime.a2a.handle_request(body, tenant=runtime.default_tenant)
