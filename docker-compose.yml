@@ -1,0 +1,14 @@
+services:
+  agentmesh:
+    build: .
+    ports:
+      - "8090:8090"
+    environment:
+      AGENTMESH_DB: /data/agentmesh.db
+    volumes:
+      - agentmesh_data:/data
+    mem_limit: 256m
+    restart: unless-stopped
+
+volumes:
+  agentmesh_data:
