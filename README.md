@@ -40,6 +40,8 @@ flowchart TB
     Gov --> Adapters["Pluggable EnterpriseAdapter SDK\n(CRM SQLite · ACL RAG · OpenAPI HTTP · ROI Ledger)"]
 ```
 
+[Edit this architecture diagram in Geometal](https://tools.geometal.store/mermaid-sandbox#mau=agentmesh) to trace a refund above the automatic limit. Add a manager approval step and show where a rejected request stops.
+
 ---
 
 ## Protocol & Enterprise Feature Matrix
